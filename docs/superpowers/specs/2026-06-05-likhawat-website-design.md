@@ -77,13 +77,14 @@ The hero uses a deep ink-indigo background and a two-column desktop layout.
 
 ### Primary column
 
-- Plain-language category line: online graphotherapy for children and adults.
 - Outcome-led H1: `Correct writing patterns. Build steadier habits.`
 - Short explanation of guided correction using strokes, spacing, pressure, and slant.
 - Primary action: `Book a consultation`.
 - Secondary action: `See how it works`.
 
 The headline and explanation must make the service understandable without requiring the visitor to scroll.
+
+The hero follows an F-shaped scanning pattern. The H1 forms the dominant top horizontal line. The explanation and actions sit beneath it on the left to form the shorter second horizontal line and vertical reading edge. The preparation card sits to the right of the supporting content and must not interrupt the headline scan.
 
 ### Preparation card
 
