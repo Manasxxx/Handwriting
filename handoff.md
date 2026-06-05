@@ -1,7 +1,7 @@
 # Likhawat Website Handoff
 
 Last updated: 2026-06-05
-Handoff status: Skeleton approved; ready for implementation planning and scaffold
+Handoff status: Skeleton and continuity workflow approved; ready for implementation planning and scaffold
 
 ## Read First
 
@@ -34,11 +34,12 @@ Completed:
 - Wrote and committed the approved skeleton specification.
 - Imported the full product brief into the repository as `prod.md`.
 - Created `context.md` and `handoff.md` for continuity.
+- Established a mandatory pre-push workflow: review and update `prod.md`, `context.md`, and `handoff.md`, commit all intended changes, verify the repository, and then push.
 
 ## Current Repository State
 
 - Branch: `main`
-- The local branch contains design-document commits not yet pushed to `origin/main`.
+- The local branch contains the approved design and continuity-document commits being prepared for push to `origin/main`.
 - The repository has no application scaffold yet.
 - The temporary live design companion is ignored through `.gitignore`.
 - The current production-tracked artifacts are documentation only.
@@ -80,6 +81,8 @@ Phase 1 should produce a polished, responsive homepage skeleton with real brand 
 
 ## Implementation Guardrails
 
+- Before every push, review and update `prod.md`, `context.md`, and `handoff.md` as needed.
+- Every handoff must record completed work, verification results, unresolved issues, and the next-session queue before push.
 - Do not reintroduce the removed `All you need` hero card.
 - Keep pen-and-paper guidance in or adjacent to `How it works`.
 - Do not reintroduce the removed category line above the hero headline.

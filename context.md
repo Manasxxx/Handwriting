@@ -15,6 +15,8 @@ Every session in this repository must begin by reading these files in order:
 
 Every session that changes the product, design, code, or plan must update `context.md` when durable decisions change and update `handoff.md` before ending.
 
+Before every Git push, review `prod.md`, `context.md`, and `handoff.md`. Update all three when their information has changed, commit the documentation with the related work, verify the repository state, and only then push. A push is not complete if the remote repository lacks the latest product decisions or handoff.
+
 ## Canonical Documents
 
 - `prod.md`: canonical product brief, brand system, claims rules, content direction, site requirements, and execution guardrails.
@@ -104,6 +106,9 @@ This technical stack has not yet been scaffolded. Confirm current stable package
 
 ## Working Rules
 
+- Before every push, review and update `prod.md`, `context.md`, and `handoff.md` as needed.
+- Record completed work, verification results, unresolved issues, and the next queue in `handoff.md` before pushing.
+- Keep the Git working tree clean and ensure all intended repository changes are committed before pushing.
 - Preserve the approved design direction unless the user explicitly changes it.
 - Keep implementation conservative and component boundaries clear.
 - Treat `prod.md` as the product source of truth.
@@ -124,4 +129,3 @@ The project still needs:
 - Final social links and domain.
 - Final privacy requirements for any external booking tool.
 - Decision on the exact production heading/body web fonts.
-

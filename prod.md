@@ -1587,6 +1587,7 @@ Still needed from client:
 ## 38. Hard rules for execution
 
 - Do not copy the reference website.
+- Before every Git push, review and update `prod.md`, `context.md`, and `handoff.md` so the remote repository contains the current product decisions, project state, completed work, verification status, and next-session queue.
 - Keep all website copy outcome-based and easy for a layperson to understand.
 - Do not use the reference site's claims language.
 - Do not overuse motion.
