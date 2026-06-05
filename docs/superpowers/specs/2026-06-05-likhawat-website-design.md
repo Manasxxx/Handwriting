@@ -48,6 +48,8 @@ Use a clean modern sans-serif with open letterforms and even stroke weight for h
 
 Body text must use a highly legible sans-serif with comfortable spacing. Paragraph measure should generally remain below 65 to 75 characters and never depend on fully justified text.
 
+The hero follows a restrained golden-ratio type scale based on an `18px` body size: approximately `11px`, `18px`, `29px`, `47px`, and `76px`. The desktop H1 caps at `76px`; the mobile H1 uses `47px`. Optical adjustments are allowed when needed for legibility, but hierarchy must preserve these proportions.
+
 ## Copy Rules
 
 All copy must be outcome-based and easy for a layperson to understand.
@@ -88,7 +90,8 @@ The headline and explanation must make the service understandable without requir
 The right column contains one enlarged, restrained glass panel.
 
 - Label: `All you need`.
-- Main message: `A pen, plain paper, and a clear intention.`
+- Short heading: `Start simply.`
+- Main message: `Bring a pen, plain paper, and a clear intention.`
 - Explain that no prior assessment is needed.
 - State that sessions are online across India and globally.
 - Include the circular handwriting mark.
@@ -179,4 +182,3 @@ The skeleton is successful when a first-time visitor can answer the following fr
 5. Only a pen, plain paper, and a clear intention are needed to begin.
 
 Implementation verification must include linting, type checking, a production build, keyboard navigation checks, responsive layout checks, and contrast review.
-
