@@ -73,7 +73,7 @@ Use one minimal horizontal row.
 
 ## Hero
 
-The hero uses a deep ink-indigo background and a two-column desktop layout.
+The hero uses a deep ink-indigo background and a focused single-column content layout.
 
 ### Primary column
 
@@ -86,18 +86,7 @@ The headline and explanation must make the service understandable without requir
 
 The hero follows an F-shaped scanning pattern. The H1 forms the dominant top horizontal line. The explanation and actions sit beneath it on the left to form the shorter second horizontal line and vertical reading edge. The preparation card sits to the right of the supporting content and must not interrupt the headline scan.
 
-### Preparation card
-
-The right column contains one enlarged, restrained glass panel.
-
-- Label: `All you need`.
-- Short heading: `Start simply.`
-- Main message: `Bring a pen, plain paper, and a clear intention.`
-- Explain that no prior assessment is needed.
-- State that sessions are online across India and globally.
-- Include the circular handwriting mark.
-
-This card remains inside the hero. It must not be moved into the header.
+The hero does not contain a preparation card. It stays focused on the outcome-led headline, explanation, and actions.
 
 ## Homepage Sequence
 
@@ -116,6 +105,13 @@ This card remains inside the hero. It must not be moved into the header.
 ## How It Works
 
 Use a clean continuous three-step row on desktop and a vertical sequence on mobile. Avoid three floating feature cards unless required by the viewport.
+
+Place a compact preparation note beside the `How it works` introduction:
+
+- `Bring a pen, plain paper, and a clear intention.`
+- No prior assessment is needed.
+- Sessions are online across India and globally.
+- Include the circular handwriting mark.
 
 1. `Observe`: review current handwriting and understand the client's goal.
 2. `Correct`: select specific strokes or patterns for guided correction.
