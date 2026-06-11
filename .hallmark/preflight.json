@@ -1,0 +1,9 @@
+{
+  "scanned": "2026-06-11",
+  "font_stack": "Figtree via next/font (app/layout.tsx) + Qasira localFont (brand wordmark only)",
+  "palette": "custom OKLCH tokens (tokens.css :root), approved brand: warm paper / ink indigo / terracotta 60-30-10",
+  "motion": "motion-cut (no animation library; CSS-only, quiet per spec)",
+  "spacing": "4-pt scale --space-* (tokens.css)",
+  "framework": "Next.js 16 (app router, Turbopack), TypeScript, CSS Modules",
+  "design_md": true
+}

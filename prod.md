@@ -1598,3 +1598,47 @@ Still needed from client:
 - Do not show pricing unless client confirms.
 - Do not collect sensitive information on the website at launch.
 - Do not publish proof assets without consent.
+
+---
+
+## 39. Addendum — implementation decisions (2026-06-11)
+
+Decisions made during scaffold and foundation work. Where this addendum
+conflicts with sections above, the addendum and the approved design spec
+(`docs/superpowers/specs/2026-06-05-likhawat-website-design.md`) win.
+
+### Typography resolution
+
+The approved design spec supersedes section 7's font roles. Production uses
+one clean modern sans-serif for headings, UI, and body — Figtree (open-source
+Avenir Next alternative, loaded via next/font). Qasira remains brand-name
+only. The serif/Poppins/Metrophobic stack from section 7 is retired.
+
+### Hero composition update (user direction)
+
+- The primary nib-face pen logo is now placed in the hero, right side,
+  circular crop with a thin ring, on the ink background.
+- The hero is therefore two-column on desktop: copy left (F-pattern
+  preserved), logo right. Mobile stacks logo above the headline.
+- Visual treatment is provisional — pending the client's visual review.
+
+### Layout update (user direction)
+
+- The whole page (header included) uses a left-biased container margin
+  (`min(3vw, 40px)` left, auto right) instead of pure centering.
+- Provisional — pending the client's visual review.
+
+### Circular reveal — clarified intent
+
+The client described the hero-to-next-section reveal as a **square window
+that expands** into the next section, not necessarily the circular iris in
+section 12. Resolve shape (circle per section 12 vs square per client
+description) before implementing. Implementation remains deferred and gated
+on testing per the approved spec.
+
+### Design foundation
+
+- Canonical tokens live in `tokens.css` (project root, OKLCH, exact
+  conversions of the approved hex palette).
+- `design.md` locks the design system (genre, theme, CTA voice, motion
+  stance, copy rules, accessibility floor) for future design runs.

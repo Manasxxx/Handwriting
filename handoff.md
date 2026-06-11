@@ -1,80 +1,63 @@
 # Likhawat Website Handoff
 
-Last updated: 2026-06-05
-Handoff status: Skeleton and continuity workflow approved; ready for implementation planning and scaffold
+Last updated: 2026-06-11
+Handoff status: Phase 1 homepage implemented; hero logo and page margin awaiting visual review
 
 ## Read First
 
 Before continuing, read:
 
-1. `prod.md`
+1. `prod.md` (including the new section 39 addendum)
 2. `context.md`
 3. `docs/superpowers/specs/2026-06-05-likhawat-website-design.md`
+4. `design.md` (locked design system)
 
 This file describes the latest work and should be rewritten at the end of the next meaningful session.
 
 ## Previous Session
 
-The previous session focused entirely on discovery and skeleton design.
-
 Completed:
 
-- Inspected the supplied product brief, logos, and Qasira font files.
-- Established that Qasira is only for the `Likhawat` brand name.
-- Tested several homepage structures and selected a modern minimal direction.
-- Finalized a minimal light header with enlarged logo and wordmark.
-- Finalized a dark, clarity-first hero with an F-shaped desktop scan pattern.
-- Removed the category line `Online graphotherapy for children and adults` from the hero.
-- Selected the outcome-led hero headline `Correct writing patterns. Build steadier habits.`
-- Removed the large `All you need` glass card from the hero.
-- Moved the useful pen-and-paper guidance into the following `How it works` section as a compact preparation note.
-- Finalized the three-step method: Observe, Correct, Practise.
-- Adopted a 60-30-10 colour balance: warm paper, ink indigo, terracotta.
-- Added the rule that all copy must be outcome-based and easy for a layperson to understand.
-- Wrote and committed the approved skeleton specification.
-- Imported the full product brief into the repository as `prod.md`.
-- Created `context.md` and `handoff.md` for continuity.
-- Established a mandatory pre-push workflow: review and update `prod.md`, `context.md`, and `handoff.md`, commit all intended changes, verify the repository, and then push.
+- Scaffolded the application: Next.js 16 + TypeScript, app router, CSS Modules, static-renderable, no client-side JavaScript.
+- Copied brand assets into `public/brand/` and Qasira TTF into `app/fonts/`.
+- Chose Figtree (next/font) as the production sans for headings, UI, and body — the open-source Avenir Next alternative the spec called for. Qasira remains brand-name only.
+- Implemented the full approved homepage sequence as components: Header, Hero, HowItWorks, Audience, Definition, Services, Practitioner (+Results placeholder), Faq, FinalCta, Footer.
+- Separated all copy into `content/site.ts`; placeholders (practitioner, testimonials, booking destinations) are clearly labelled dashed notes, nothing invented.
+- Locked the design foundation: `tokens.css` at project root (canonical OKLCH tokens, exact conversions of the approved hex palette, imported by `app/globals.css`) and `design.md` (genre, theme, CTA voice, motion stance, copy rules, accessibility floor). `.hallmark/` records design-tool memory.
+- User-directed changes late in session: primary pen logo placed in the hero right column (circular crop, ring, screen blend) and the whole page shifted to a left-biased container margin (`min(3vw, 40px)` left, auto right). Both provisional.
+- Clarified the reveal effect: client described a square expanding window into the next section; `prod.md` section 12 specifies a circular iris. Shape decision pending; not implemented.
+- Appended `prod.md` section 39 (implementation addendum) recording all of the above.
+
+Decisions made:
+
+- Spec supersedes `prod.md` section 7 font roles (single sans hierarchy, Figtree).
+- Tokens are the single styling source of truth; component CSS references tokens by name only.
 
 ## Current Repository State
 
-- Branch: `main`
-- The local branch contains the approved design and continuity-document commits being prepared for push to `origin/main`.
-- The repository has no application scaffold yet.
-- The temporary live design companion is ignored through `.gitignore`.
-- The current production-tracked artifacts are documentation only.
-
-Relevant commits before this handoff:
-
-- `56013d5` Document approved Likhawat website design
-- `5c1089d` Refine Likhawat hero typography
-- `64822c4` Refine Likhawat hero scan pattern
-- `2e615b4` Move preparation guidance below hero
-
-## Approved Course Of Action
-
-Build the website from the approved skeleton without expanding scope prematurely.
-
-Phase 1 should produce a polished, responsive homepage skeleton with real brand assets and accurate content structure. It should not attempt to finish missing practitioner content, testimonials, booking integration, or supporting pages with invented information.
+- Branch: `main`, pushed to `origin/main`.
+- `npm run dev` serves the full homepage at `http://localhost:3000`.
+- Verification this session: `tsc --noEmit` passes; dev server compiles clean. Production build, lint setup, accessibility/keyboard/contrast checks, and automated tests not yet run — ESLint was not scaffolded.
+- Known issues / provisional items:
+  - Hero pen logo treatment (JPEG with `mix-blend-mode: screen` on ink) may look washed; may need a background-cut transparent asset.
+  - Left-biased page margin awaiting client sign-off.
+  - Mobile nav hides secondary links instead of collapsing into a menu (spec asks for a menu).
+  - Qasira still loads as TTF; convert to WOFF2 before launch.
+  - Logos are unoptimized JPEGs.
 
 ## Queued For Next Session
 
-1. Create a detailed implementation plan from the approved design specification.
-2. Scaffold the application using Next.js and TypeScript.
-3. Establish global tokens for the approved colours, spacing, typography, radii, and responsive breakpoints.
-4. Copy and optimize the two supplied logo assets into the app.
-5. Convert and load Qasira as a brand-only web font.
-6. Implement the minimal responsive header.
-7. Implement the dark F-shaped hero with outcome-led copy and actions.
-8. Implement the light `How it works` section with Observe, Correct, Practise and the compact pen-and-paper note.
-9. Implement the initial `Who it is for` section.
-10. Add focused automated checks for rendering, content presence, and responsive behavior.
-11. Run lint, type-check, tests, build, keyboard checks, contrast checks, and responsive verification.
+1. Client visual review of hero pen logo and left-biased margin; adjust or revert.
+2. Decide reveal shape (square window vs circular iris per `prod.md` 12) and implement once, hero → How it works, with reduced-motion fade fallback.
+3. Mobile navigation menu (collapse secondary links properly).
+4. Convert Qasira to WOFF2; optimize logo images (consider background-cut PNG/SVG of the nib-face mark for dark surfaces).
+5. Add ESLint, run a production build, and run keyboard, contrast, and responsive checks (320/375/414/768) — record results here.
+6. Optional polish pass: full slop-test against `design.md`.
 
 ## Deferred Until Inputs Arrive
 
 - Practitioner section with real name, biography, headshot, and credentials.
-- Real testimonials and before/after samples.
+- Real testimonials and before/after samples (consent required).
 - Live booking, WhatsApp, email, phone, and social destinations.
 - Privacy wording tied to the selected booking tool.
 - Final production domain and deployment setup.
@@ -86,10 +69,11 @@ Phase 1 should produce a polished, responsive homepage skeleton with real brand 
 - Do not reintroduce the removed `All you need` hero card.
 - Keep pen-and-paper guidance in or adjacent to `How it works`.
 - Do not reintroduce the removed category line above the hero headline.
-- Preserve the F-shaped desktop scan and clean mobile stack.
+- Preserve the F-shaped scan in the hero copy column and the clean mobile stack.
 - Keep Qasira exclusive to the brand name.
 - Do not invent proof, credentials, contact information, or live booking URLs.
 - Keep copy outcome-led, plain, and moderate in its claims.
+- Style through `tokens.css` names only; no raw colour values in component CSS.
 - Update this handoff with exact files changed, verification run, unresolved issues, and the next queue before ending the next session.
 
 ## Session-End Handoff Template

@@ -1,7 +1,7 @@
 # Likhawat Website Context
 
-Last updated: 2026-06-05
-Project stage: Skeleton approved; implementation not started
+Last updated: 2026-06-11
+Project stage: Phase 1 in progress; scaffold and design foundation built, homepage implemented and under visual review
 
 ## Purpose
 
@@ -28,11 +28,15 @@ If these documents conflict, resolve the conflict deliberately and update all af
 
 ## Current State
 
-The repository is at a very early stage.
-
-- The homepage skeleton and design direction are approved.
-- No Next.js or other application scaffold exists yet.
-- No production components, routes, tests, or deployment configuration exist yet.
+- The homepage skeleton and design direction are approved and implemented.
+- Next.js 16 + TypeScript scaffold exists (app router, CSS Modules, static-renderable, no client JS).
+- Full homepage sequence implemented as components under `components/`, with all copy separated into `content/site.ts`.
+- Design foundation is locked: `tokens.css` (canonical OKLCH tokens at project root, imported by `app/globals.css`) and `design.md` (locked design system). `.hallmark/` holds design-tool memory.
+- Production fonts: Figtree (headings/UI/body, via next/font) and Qasira (brand name only, local TTF; WOFF2 conversion still pending).
+- Brand assets copied into `public/brand/`; Qasira into `app/fonts/`.
+- Practitioner, testimonials, and contact CTAs render as clearly labelled dashed placeholder notes; no invented content.
+- Hero contains the primary pen logo on the right and the page uses a left-biased container margin — both are provisional pending the client's visual review.
+- No tests or deployment configuration exist yet.
 - The live browser view used during design was a temporary brainstorming artifact under `.superpowers/` and is intentionally ignored by Git.
 - The source asset folder is `/Users/manassrivastava/Desktop/Handwriting Website Assets`.
 
@@ -57,7 +61,7 @@ The repository is at a very early stage.
 ### Hero
 
 - Dark ink-indigo background.
-- Focused single-column content with an F-shaped desktop scan pattern.
+- Copy column keeps the F-shaped desktop scan pattern; per user direction (2026-06-11) the primary pen logo now sits on the right, making the hero two-column on desktop. Treatment provisional pending visual review.
 - Outcome-led headline: `Correct writing patterns. Build steadier habits.`
 - Modern readable sans-serif heading direction, based on Avenir Next or an appropriately licensed/open-source equivalent.
 - Short plain-language explanation and two actions.
@@ -127,5 +131,6 @@ The project still needs:
 - Real contact details and booking destination.
 - Approved testimonials and handwriting samples with consent.
 - Final social links and domain.
-- Final privacy requirements for any external booking tool.
-- Decision on the exact production heading/body web fonts.
+- Final privacy requirements for any external booking tool. (Production fonts are decided: Figtree + Qasira.)
+- Decision on the hero-to-method reveal shape: square expanding window (client description, 2026-06-11) vs circular iris (`prod.md` section 12). Implementation deferred until decided.
+- Visual sign-off on the hero pen logo treatment and the left-biased page margin.

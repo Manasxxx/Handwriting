@@ -1,0 +1,126 @@
+.section {
+  background: var(--paper);
+  padding-block: clamp(58px, 8vw, 84px);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: clamp(30px, 6vw, 64px);
+  align-items: end;
+  margin-bottom: 46px;
+}
+
+.head {
+  max-width: 700px;
+}
+
+.intro {
+  max-width: 55ch;
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.prepNote {
+  padding-left: 22px;
+  border-left: 2px solid var(--terra);
+}
+
+.prepTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.prepTop strong {
+  max-width: 260px;
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.prepMark {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+}
+
+.prepNote p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Continuous three-step row, not floating cards */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.step {
+  min-height: 220px;
+  padding: 28px 30px 30px 0;
+}
+
+.step + .step {
+  padding-left: 30px;
+  border-left: 1px solid var(--line);
+}
+
+.stepNum {
+  color: var(--terra-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.step h3 {
+  margin: 48px 0 10px;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.step p {
+  max-width: 32ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 860px) {
+  .top {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .step,
+  .step + .step {
+    min-height: auto;
+    padding: 25px 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .step:first-child {
+    border-top: 0;
+  }
+
+  .step h3 {
+    margin-top: 22px;
+  }
+}

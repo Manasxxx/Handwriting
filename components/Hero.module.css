@@ -1,0 +1,121 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding-block: clamp(56px, 8vw, 88px);
+}
+
+/* F-pattern: H1 forms the dominant top horizontal line */
+.headline {
+  max-width: 15ch;
+  font-size: clamp(var(--text-lg), 6.2vw, var(--text-xl));
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  animation: rise 0.7s ease both;
+}
+
+/* Second horizontal line + left vertical reading edge */
+.detail {
+  max-width: 620px;
+  margin-top: 34px;
+  animation: rise 0.7s ease 0.12s both;
+}
+
+.lede {
+  max-width: 56ch;
+  color: var(--dark-muted);
+  font-size: var(--text-body);
+  line-height: 1.65;
+}
+
+.actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Pen logo, right side */
+.figure {
+  position: relative;
+  animation: rise 0.7s var(--ease-out) 0.2s both;
+}
+
+.logo {
+  width: clamp(200px, 24vw, 320px);
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+
+.figure::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border: 1px solid var(--color-ghost-line);
+  border-radius: 50%;
+}
+
+/* One subtle recurring gesture: the circular handwriting mark */
+.mark {
+  position: absolute;
+  top: -240px;
+  right: -220px;
+  width: 460px;
+  height: 460px;
+  border: 1px solid rgba(200, 100, 64, 0.35);
+  border-radius: 50%;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .figure {
+    order: -1;
+    justify-self: start;
+  }
+
+  .logo {
+    width: 140px;
+  }
+
+  .headline {
+    font-size: var(--text-lg);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+
+  .detail {
+    margin-top: 28px;
+  }
+
+  .mark {
+    top: -300px;
+    right: -300px;
+  }
+}

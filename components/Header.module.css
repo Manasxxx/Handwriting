@@ -1,0 +1,70 @@
+.header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  width: 62px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+}
+
+.brand {
+  font-family: var(--font-qasira), Georgia, serif;
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.link {
+  color: var(--muted);
+  transition: color 0.18s ease;
+}
+
+.link:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .row {
+    min-height: 84px;
+  }
+
+  .logo {
+    width: 54px;
+    height: 54px;
+  }
+
+  .brand {
+    font-size: 36px;
+  }
+
+  /* Mobile: keep logo and booking path, collapse secondary nav */
+  .link {
+    display: none;
+  }
+}
